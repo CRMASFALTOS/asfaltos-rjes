@@ -1,0 +1,73 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novo Lead</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}</style>
+</head>
+<body>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/auth-guard.js"></script>
+<header>
+  <strong>Distribuidora CRM</strong>
+  <div>
+    <a href="/dashboard.html" class="btn gray" style="margin-right:8px">Dashboard</a>
+    <button class="btn gray" onclick="crmAuth.doLogout()">Sair</button>
+  </div>
+</header>
+<main>
+  <h1>Novo Lead</h1>
+  <form id="novoLeadForm">
+    <div class="row">
+      <div>
+        <label>Empresa
+          <input id="empresa" placeholder="Razão social" required />
+        </label>
+      </div>
+      <div>
+        <label>Nome
+          <input id="nome" placeholder="Contato principal" />
+        </label>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>E-mail
+          <input id="email" type="email" placeholder="contato@empresa.com" />
+        </label>
+      </div>
+      <div>
+        <label>Telefone
+          <input id="telefone" placeholder="(xx) x xxxx-xxxx" />
+        </label>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Cidade/UF
+          <input id="cidade_uf" placeholder="Cidade/UF" />
+        </label>
+      </div>
+      <div>
+        <label>Produto(s)
+          <input id="produtos" placeholder="AC-30; CM-30; RR-2C" />
+        </label>
+      </div>
+    </div>
+    <label>Observação (opcional)
+      <textarea id="observacao" rows="4" placeholder="Anotações internas, contexto da oportunidade, necessidades técnicas..."></textarea>
+    </label>
+    <div class="actions">
+      <button class="btn" type="submit">Salvar Lead</button>
+      <a href="/dashboard.html" class="btn gray" style="margin-left:10px">Cancelar</a>
+    </div>
+  </form>
+</main>
+<script src="/js/novo-lead.js"></script>
+</body>
+</html>

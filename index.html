@@ -1,0 +1,31 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Distribuidora CRM</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>.links a{display:inline-block;margin:6px 8px;padding:10px 14px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;text-decoration:none;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.04)}</style>
+</head>
+<body>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/auth-guard.js"></script>
+<header>
+  <strong>Distribuidora CRM</strong>
+  <div> <span id="currentUserEmail"></span>
+    <button class="btn gray" onclick="crmAuth.doLogout()" style="margin-left:8px">Sair</button>
+  </div>
+</header>
+<main>
+  <p>Bem-vindo. Utilize os atalhos abaixo:</p>
+  <div class="links">
+    <a href="/dashboard.html">Dashboard</a>
+    <a href="/kanban.html">Kanban</a>
+    <a href="/novo-lead.html">Novo Lead</a>
+  </div>
+</main>
+</body>
+</html>

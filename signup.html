@@ -1,0 +1,39 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Criar conta — CRM</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+<header>
+  <strong>Distribuidora CRM</strong>
+  <a href="/login.html" class="btn gray">Já tenho conta</a>
+</header>
+<main>
+  <div class="card" style="max-width:420px;margin:auto">
+    <h1>Criar conta</h1>
+    <label>E-mail <input id="email" type="email" placeholder="voce@empresa.com" /></label>
+    <label>Senha <input id="password" type="password" placeholder="mín. 6 caracteres" /></label>
+    <button class="btn" id="btnSignup">Criar</button>
+    <p class="sub" id="msg"></p>
+  </div>
+</main>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const msg = document.getElementById('msg');
+  document.getElementById('btnSignup').addEventListener('click', async ()=>{
+    msg.textContent='';
+    const { data, error } = await crmAuth.doSignup(email.value, password.value);
+    if(error){ msg.textContent = error.message; return; }
+    msg.textContent = 'Conta criada. Verifique seu e-mail se solicitado. Agora faça login.';
+  });
+</script>
+</body>
+</html>

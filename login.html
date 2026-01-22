@@ -1,0 +1,40 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — CRM</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+<header>
+  <strong>Distribuidora CRM</strong>
+  <a href="/signup.html" class="btn" style="background:#10b981">Criar conta</a>
+</header>
+<main>
+  <div class="card" style="max-width:420px;margin:auto">
+    <h1>Entrar</h1>
+    <label>E-mail <input id="email" type="email" placeholder="voce@empresa.com" /></label>
+    <label>Senha <input id="password" type="password" placeholder="••••••••" /></label>
+    <button class="btn" id="btnLogin">Entrar</button>
+    <p id="msg" style="color:#b91c1c"></p>
+  </div>
+</main>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const msg = document.getElementById('msg');
+  const next = new URLSearchParams(location.search).get('next') || '/index.html';
+  document.getElementById('btnLogin').addEventListener('click', async ()=>{
+    msg.textContent='';
+    const { error } = await crmAuth.doLogin(email.value, password.value);
+    if(error){ msg.textContent = error.message; return; }
+    location.href = next;
+  });
+</script>
+</body>
+</html>
